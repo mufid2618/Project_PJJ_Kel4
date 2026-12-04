@@ -1,0 +1,34 @@
+{
+  "run_id": "gresik-v1",
+  "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "pilot_years": [
+    2019,
+    2022,
+    2025
+  ],
+  "aoi": "data/processed/aoi/aoi.geojson",
+  "crs": "EPSG:32749",
+  "transform": [
+    20,
+    0,
+    0,
+    0,
+    -20,
+    10000000
+  ],
+  "month_start": 5,
+  "month_end_exclusive": 11,
+  "cloud_threshold": 0.6,
+  "min_observations": 3,
+  "trees": 100,
+  "seed": 42,
+  "drive_folder": "PJJ_Kel4"
+}
