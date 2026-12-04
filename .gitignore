@@ -1,0 +1,40 @@
+
+# Dataset mentah
+data/raw/**
+!data/raw/**/
+!data/raw/**/.gitkeep
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Google Earth Engine credentials
+credentials.json
+service-account.json
+
+# Frontend
+node_modules/
+web/dist/
+
+# Raster berukuran besar
+outputs/rasters/**/*.tif
+outputs/rasters/**/*.tiff
+
+# Temporary files
+*.tmp
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
