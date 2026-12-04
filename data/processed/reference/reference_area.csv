@@ -1,0 +1,8 @@
+year,reference_area_ha,source,layer
+2019,2736.708,mangrove_2019.gpkg,gmw_v4112_2019_mng_ext_cntry_info_vec
+2020,2922.011,mangrove_2020.gpkg,gmw_v4112_2020_mng_ext_cntry_info_vec
+2021,3021.177,mangrove_2021.gpkg,gmw_v4112_2021_mng_ext_cntry_info_vec
+2022,3140.941,mangrove_2022.gpkg,gmw_v4112_2022_mng_ext_cntry_info_vec
+2023,3256.685,mangrove_2023.gpkg,gmw_v4112_2023_mng_ext_cntry_info_vec
+2024,3453.386,mangrove_2024.gpkg,gmw_v4112_2024_mng_ext_cntry_info_vec
+2025,3807.612,mangrove_2025.gpkg,gmw_v4112_2025_mng_ext_cntry_info_vec
