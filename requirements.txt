@@ -7,3 +7,4 @@ pillow>=10,<13
 pytest>=8,<10
 jupyterlab>=4,<5
 pyproj>=3.6,<4
+scikit-learn==1.9.1
