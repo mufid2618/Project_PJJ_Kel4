@@ -4,14 +4,21 @@
 |---|---|---|
 | Batas Gresik | [geoBoundaries ADM2 Indonesia](https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/) | JSON metadata berisi `gjDownloadURL` / `staticDownloadLink`; unduh GeoJSON atau ZIP SHP, filter Gresik |
 | Alternatif batas | [FAO GAUL 2025 L2](https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2025_level2) | FeatureCollection `FAO/GAUL/2025/level2`; cek lisensi sebelum distribusi |
-| GMW | [v4.1.12, DOI 10.5281/zenodo.21346457](https://zenodo.org/records/21346457) | GPKG tahunan 1985–2025; unduh 2019/2022/2025 dulu, crop lokal, lanjut tahun lain |
+| GMW | [v4.1.12, DOI 10.5281/zenodo.21346457](https://zenodo.org/records/21346457) | GPKG tahunan 1985–2025; 2019–2025 sudah diunduh dan dipotong lokal |
 | S2 | [SR Harmonized](https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED) | `COPERNICUS/S2_SR_HARMONIZED`, citra utama |
 | Cloud mask | [Cloud Score+](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED) | `GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED` |
 
-Sumber publik tersedia; data aktual belum disalin ke starter. Jangan upload dataset global/credential ke Git. Unduh batas, pilih Gresik, lalu delineasi AOI pesisir di QGIS (termasuk zona pesisir berubah) dan export GeoJSON WGS84 serta ZIP shapefile .shp/.shx/.dbf/.prj/.cpg bila ada. `src/prepare_aoi.py` hanya menyiapkan batas administratif, bukan AOI ilmiah final. GMW bukan hasil RF atau ground truth independen. Isi `data/metadata/sources.csv` dengan versi, tanggal akses, lisensi dan sumber aktual.
+## Data yang tersedia per 10 Desember 2026
+- Raw lokal (tidak dilacak Git): `data/raw/boundaries/geoBoundaries-IDN-ADM2.geojson`, `data/raw/mangrove/mangrove_YYYY.gpkg` untuk 2019–2025.
+- `data/processed/aoi/`: `admin_gresik.geojson` dan shapefile lengkap; kandidat, revisi dan `aoi.geojson` final berikut shapefile. AOI final 69.530,930 ha, EPSG:4326 untuk vektor, EPSG:32749 untuk luas.
+- `data/processed/reference/`: `mangrove_gresik_YYYY.gpkg` (layer `mangrove`), `reference_area.csv`, `reference_validation.csv`; semua tahun PASS, geometri valid dan 0 ha di luar AOI.
+- `outputs/maps/`: `aoi_candidate.png`, `aoi_revised.png`, `aoi_extension.geojson`, `aoi_interactive.html`, `reference_interactive.html`.
+- GEE Sentinel-2 SR: 801 granule mentah (lihat PROGRESS), belum lolos cloud masking atau QA. Sampel, komposit tervalidasi, hasil RF dan output analisis masih belum tersedia sebagai hasil penelitian.
+
+AOI disusun dengan Python dari batas daratan ADM2 sebagai proxy garis pantai dan buffer 5 km/1 km; perluasan lokal 500 m memakai gabungan referensi GMW terlewat dalam admin untuk 2019–2025. AOI tetap bukan batas administrasi resmi atau batas mangrove satu tahun. Sebagian referensi berada di luar admin; laporkan lingkup AOI dan admin terpisah. Penggunaan GMW untuk penyesuaian AOI dan label membatasi independensi evaluasi; GMW bukan hasil RF atau ground truth lapangan. Jangan upload dataset global/credential ke Git. Lengkapi `data/metadata/sources.csv` dengan versi, tanggal akses, lisensi dan sumber aktual yang diverifikasi (belum lengkap).
 
 ## Kontrak input
-- `data/processed/aoi/aoi.geojson`: FeatureCollection polygon/multipolygon, EPSG:4326 lon,lat. `pilot.geojson`: subset AOI untuk inspeksi awal, model comparison memakai AOI final dan label pilot-year.
+- `data/processed/aoi/aoi.geojson`: FeatureCollection polygon/multipolygon, EPSG:4326 lon,lat. Pilot temporal memakai AOI final pada 2019/2022/2025; tidak membutuhkan `pilot.geojson`.
 - `data/processed/samples/{train,val,test}.geojson`: FeatureCollection Point, EPSG:4326. Properties: `sample_id` unik, `year` integer, `class_id` 0/1, `block_id` string `floor(easting/1000):floor(northing/1000)` (grid 1 km tetap EPSG:32749), `source` string bertanggal, `confidence` string, `split` train/val/test. Jangan menyimpan data test di branch model sebelum lock; distribusikan privat atau lokal. `check_samples` verifikasi blok, label, duplikasi, coverage kelas per tahun; tim tetap cek posisi/tanggal secara manual. Untuk mempermudah, gunakan `python -m src.split_samples path/to/labeled_points.geojson --years 2019 2022 2025` (dari satu GeoJSON berlabel tanpa block_id/split). Hash seed:blok memberi split konsisten lintas tahun; jalankan sebelum lock, lalu cek distribusi dan independensi. Setelah label seluruh tahun lengkap, jalankan tanpa --years. Jangan mengulang split setelah melihat metrik test.
 - `config/project.json`: satu konfigurasi yang disetujui; tahun, musim, CRS/transform, model. `EE_PROJECT` di `.env` lokal.
 
