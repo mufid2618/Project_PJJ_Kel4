@@ -30,6 +30,14 @@ def build(aoi,year,cfg):
     nir,red,blue=comp.select('B8'),comp.select('B4'),comp.select('B2')
     d1=nir.add(red); d2=nir.add(red.multiply(6)).subtract(blue.multiply(7.5)).add(1)
     ndvi=nir.subtract(red).divide(d1).updateMask(d1.abs().gt(1e-6)).rename('NDVI')
-    evi=nir.subtract(red).multiply(2.5).divide(d2).updateMask(d2.abs().gt(1e-6)).rename('EVI')
+    evi = (
+    nir.subtract(red)
+    .multiply(2.5)
+    .divide(d2)
+    .updateMask(
+        d2.abs().gt(cfg['evi_min_abs_denominator'])
+    )
+    .rename('EVI')
+)
     stack=comp.addBands([ndvi,evi,count]); stack=stack.updateMask(stack.mask().reduce(ee.Reducer.min()))
     return stack, n

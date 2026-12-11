@@ -1,0 +1,116 @@
+{
+  "run_id": "gresik-v2",
+  "test_protocol": "GMW-derived held-out spatial blocks; raster-valid only; no independent field truth; no test-driven tuning",
+  "raster_version_confirmed_by_operator": true,
+  "inputs_sha256": {
+    "config\\project.json": "8d2907a6edbf1ffc7280369baa78d28326257e4a61de1a7b60c2ef5c82e88ce3",
+    "data\\processed\\samples\\draft\\candidates_all.geojson": "463afc392b0e1a883bbd4e5fc06e70684e36c02657e30e2f9906b9a3923cdab8",
+    "data\\processed\\samples\\draft\\qa_review\\train_val_qa_all.csv": "005652840486e1bb71292465662f1e8be175a7923bb25262615e702fea8bda48",
+    "data\\processed\\samples\\draft\\review_2019_train_val.csv": "2719f9003e16d570816f9de5e4f51e3eec96a2fe327047963a79ae98a965ace7",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2019_train_val.csv": "789055fedd7dd8b8e5ef9002ad9220d34b8d2667d396d1986446db4b9b807cdd",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2019_test.csv": "f9dff597035b41a5180778eb5fc7cf41a388b8f04a688bdebcd7f4df0285df25",
+    "data\\processed\\samples\\draft\\review_2020_train_val.csv": "7d91fb970317ae569b84b3dab094c680995aea4f912e55d47b06f39fb03234d8",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2020_train_val.csv": "ac2a148018a7c5e34907ce9d1b9f80032780fd457cae168bfc198cd4b6b296cc",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2020_test.csv": "b190f190c650282447de11b8b4b6dafbd26fddd7270f2fff1bb092a3e56db89a",
+    "data\\processed\\samples\\draft\\review_2021_train_val.csv": "2f11c7eee9ab37ee0e94a29bc90a5f93fc8b25e40f0c7e64884f83c2ebbdec0c",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2021_train_val.csv": "bd47459f6c217eceb7811d05af895a6804d8448c2e80c6b0ce195ba03e16b129",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2021_test.csv": "73934d2ec36c7794773710eeb81856e8f55dc9d9b67dc7681af314bc8edf43ee",
+    "data\\processed\\samples\\draft\\review_2022_train_val.csv": "975bfd31e07b2ee36a1edf2f840da74fe7904980bc7ca9e2838ef06e91c91451",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2022_train_val.csv": "e45f458e02a2d0653fadc40d8853273555b78340173095bbdfb5243315623945",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2022_test.csv": "f062ae4b99d47f8e16b45821d56b3b69cca8afe8e1c62e011362bce712a19660",
+    "data\\processed\\samples\\draft\\review_2023_train_val.csv": "d5a776ca80eb0b22fc7b2b5e87a3110ccc7d5658ec8eb1f10a5fdde69166cd18",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2023_train_val.csv": "a0e8cfece675d0fef628ed24d461b774476e21e34d60466c8e8c839b02a6fdb2",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2023_test.csv": "a6df2a89bec4a063f25509958ee9e9d88cb18482de808a9842c3e3fe89681d33",
+    "data\\processed\\samples\\draft\\review_2024_train_val.csv": "0f1b35c607d11ccbda4ade64c8115652ccb608b0c5469be5d326be41376d0591",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2024_train_val.csv": "2298e53af112ba569d5713898011e9d0e0bfd267adc522ee15b367a837a5b862",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2024_test.csv": "cb12e375fc2a85d79334dfc38d3785c80105c16be506848276f3e3c0433c5e7b",
+    "data\\processed\\samples\\draft\\review_2025_train_val.csv": "a575d7cfc281c5228b200d635f7c808fe97b66b82d4b9f322c64a96ca80b0dd3",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2025_train_val.csv": "5e53018040bc1a0730c6154ed68cd938abc2e47828933c9af0d0746d52a6da8d",
+    "data\\processed\\samples\\draft\\imagery_review\\qa_2025_test.csv": "fdfe32eed8c1f1bafdada47d1e3a0c185613f7fbf4df6cffe56f1e4cb9a1b263"
+  },
+  "outputs_sha256": {
+    "data\\processed\\samples\\train.geojson": "daf1d6c6dd334a0a059ebeabb69426a8524ed41239b2d0670581ca175c4f5e21",
+    "data\\processed\\samples\\val.geojson": "a9fd8d94a51c55343f6d2c826d31feb8710358438f539a2bb9373fee9e4b5214",
+    "data\\processed\\samples\\test.geojson": "0c5f7428dc75d7f6cfdc9dee4ec8984bbaef535fef503589785abb444baa9909",
+    "outputs\\tables\\final_sample_counts.csv": "8078a584969e54c82aed974c0b717d1edd81517ffd1cdffffb307e8da3c03517"
+  },
+  "counts": {
+    "train": 2028,
+    "val": 670,
+    "test": 678
+  },
+  "provenance": [
+    {
+      "split": "test",
+      "label_provenance": "gmw_derived_test",
+      "count": 678
+    },
+    {
+      "split": "train",
+      "label_provenance": "gmw_derived_unreviewed",
+      "count": 1830
+    },
+    {
+      "split": "train",
+      "label_provenance": "visual_review_accept",
+      "count": 198
+    },
+    {
+      "split": "val",
+      "label_provenance": "gmw_derived_unreviewed",
+      "count": 589
+    },
+    {
+      "split": "val",
+      "label_provenance": "visual_review_accept",
+      "count": 81
+    }
+  ],
+  "exclusions": [
+    {
+      "split": "test",
+      "reason": "raster_invalid",
+      "count": 22
+    },
+    {
+      "split": "train",
+      "reason": "pending_with_review_evidence",
+      "count": 3
+    },
+    {
+      "split": "train",
+      "reason": "raster_invalid",
+      "count": 47
+    },
+    {
+      "split": "train",
+      "reason": "review_reject",
+      "count": 2
+    },
+    {
+      "split": "train",
+      "reason": "review_uncertain",
+      "count": 20
+    },
+    {
+      "split": "val",
+      "reason": "pending_with_review_evidence",
+      "count": 1
+    },
+    {
+      "split": "val",
+      "reason": "raster_invalid",
+      "count": 22
+    },
+    {
+      "split": "val",
+      "reason": "review_reject",
+      "count": 1
+    },
+    {
+      "split": "val",
+      "reason": "review_uncertain",
+      "count": 6
+    }
+  ]
+}

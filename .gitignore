@@ -38,3 +38,24 @@ outputs/rasters/**/*.tiff
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Raster preprocessing preview
+outputs/preview/**/*.tif
+outputs/preview/**/*.tiff
+
+# Raster preview
+outputs/preview/**/*.tif
+outputs/preview/**/*.tiff
+
+# Draft sampling dan held-out testing
+data/processed/samples/draft/
+data/processed/samples/test.geojson
+
+# Raster klasifikasi
+outputs/rasters/**/*.tif
+outputs/rasters/**/*.tiff
+
+# Credentials
+.env
+.env.*
+!.env.example

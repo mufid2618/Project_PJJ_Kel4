@@ -1,5 +1,6 @@
+
 {
-  "run_id": "gresik-v1",
+  "run_id": "gresik-v2",
   "years": [
     2019,
     2020,
@@ -28,7 +29,8 @@
   "month_end_exclusive": 11,
   "cloud_threshold": 0.6,
   "min_observations": 3,
+  "evi_min_abs_denominator": 0.2,
   "trees": 100,
   "seed": 42,
-  "drive_folder": "PJJ_Kel4"
+  "drive_folder": "PJJ_Kel4_v2"
 }
