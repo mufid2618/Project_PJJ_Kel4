@@ -35,6 +35,12 @@ Angka berikut menggunakan titik sebagai pemisah desimal sebagaimana CSV. S2 SR H
 
 Total S2: 801 granule. Seluruh geometri valid dan ketujuh tahun PASS. Sumber: `data/processed/reference/reference_area.csv`, `reference_validation.csv`, `src/test_gee.py` dan output terminal pengguna. AOI menggunakan proxy garis pantai ADM2 dan GMW historis untuk refinement; area luar admin tidak otomatis merupakan wilayah resmi Gresik. Validasi geometri bukan validasi akurasi klasifikasi. Penggunaan GMW untuk AOI/label perlu diakui sebagai keterbatasan independensi.
 
+## A3 — Persiapan pilot, 11 Desember 2026
+
+- Disusun draf aturan kelas, pemisahan blok, dan evaluasi pada bagian metode laporan. Kontribusi ini mencakup persiapan A3 di branch `A3`. [Draf metode A3](../reports/LAPORAN.md#31-sampel-referensi-dan-evaluasi-klasifikasi-a3)
+- Inventaris awal berisi 16 kandidat pada 15 blok 1 km di Ujungpangkah, kawasan pesisir Gresik daratan, dan Bawean. Enam kandidat dipilih dari bagian dalam irisan poligon GMW 2019, 2022, dan 2025. Sepuluh kandidat lainnya diperiksa pada citra Sentinel-2 L2A bertanggal melalui RGB dan kelas SCL. Titik dekat batas air dan vegetasi atau dengan bukti visual yang berubah ditandai untuk peninjauan. [GMW v4.1.12](https://doi.org/10.5281/zenodo.21346457) · [Contoh citra Gresik 2019](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_49MFN_20190713_0_L2A) · [Contoh citra Bawean 2022](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_49MFP_20220602_0_L2A) · [Contoh citra Bawean 2025](https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_49MFP_20250904_0_L2A)
+- Penelusuran rujukan terpisah menemukan foto observasi individu mangrove dan studi lapangan setempat. Kecocokan tanggal dan ketelitian pada skala piksel untuk set uji pilot belum terverifikasi. Penetapan label tahunan dan pembagian sampel menunggu komposit pilot A2, periode citra, serta hasil QA dan `valid_count`. [Contoh studi lapangan Bawean](https://doi.org/10.52046/agrikan.v17i1.2007)
+
 ## Tahap berikutnya
 1. A2: jalankan `python -m src.pipeline check --years 2019 2022 2025`, evaluasi Cloud Score+, coverage, mask dan observasi valid; lalu preview komposit, NDVI/EVI. Catat bukti QA sebelum tujuh tahun.
 2. A3: label, split blok, validasi sampel; lengkapi metadata sumber aktual yang masih kosong.
