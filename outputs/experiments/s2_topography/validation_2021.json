@@ -1,0 +1,94 @@
+{
+  "year": 2021,
+  "raw_scenes": 111,
+  "sample_support": {
+    "train": {
+      "requested": 297,
+      "s1_valid": 297,
+      "paired_valid": 297,
+      "terrain_missing": 0,
+      "s1_class_counts": {
+        "0": 148,
+        "1": 149
+      },
+      "paired_class_counts": {
+        "0": 148,
+        "1": 149
+      },
+      "missing_sample_ids": []
+    },
+    "val": {
+      "requested": 99,
+      "s1_valid": 99,
+      "paired_valid": 99,
+      "terrain_missing": 0,
+      "s1_class_counts": {
+        "0": 50,
+        "1": 49
+      },
+      "paired_class_counts": {
+        "0": 50,
+        "1": 49
+      },
+      "missing_sample_ids": []
+    }
+  },
+  "s1_signature": {
+    "config\\project.json": "8d2907a6edbf1ffc7280369baa78d28326257e4a61de1a7b60c2ef5c82e88ce3",
+    "data\\processed\\aoi\\aoi.geojson": "0a5c83a586c119b3baf1b1c30c719fec5d5733058cda2b24f2ad81a9fdccce74",
+    "data\\processed\\samples\\train.geojson": "daf1d6c6dd334a0a059ebeabb69426a8524ed41239b2d0670581ca175c4f5e21",
+    "data\\processed\\samples\\val.geojson": "a9fd8d94a51c55343f6d2c826d31feb8710358438f539a2bb9373fee9e4b5214",
+    "src\\preprocess.py": "675ff08710916327147190c18a52c1e7f6cd8b6d5fc0194f92083e239e78e2e6",
+    "src\\model.py": "c0d0874c5083b49e1352480a23c88bacf9300b98440e52892b98acd464f62519"
+  },
+  "terrain": {
+    "dataset": "USGS/SRTMGL1_003",
+    "slope": "ee.Terrain.slope native DEM",
+    "resampling": "nearest",
+    "missing": "excluded from both paired models"
+  },
+  "script_sha256": "3109854c11461b4378fab6c951d266689cafcbf0855ac4228283d82f39f081e8",
+  "helper_experiment_sha256": "8efa3150a6fc01a5c510cdc31d4991965f2465ab1b563f57ae7d3c871f2de93a",
+  "status": "fixed_s2_extension_exploratory_validation",
+  "S1_matched": {
+    "n_requested": 99,
+    "n_valid": 99,
+    "confusion_matrix": [
+      [
+        48,
+        2
+      ],
+      [
+        3,
+        46
+      ]
+    ],
+    "overall_accuracy": 0.9494949494949495,
+    "kappa": 0.898958971218616,
+    "macro_f1": 0.9494743288761867,
+    "mangrove_precision": 0.9583333333333334,
+    "mangrove_recall": 0.9387755102040817,
+    "mangrove_f1": 0.9484536082474228
+  },
+  "S2": {
+    "n_requested": 99,
+    "n_valid": 99,
+    "confusion_matrix": [
+      [
+        48,
+        2
+      ],
+      [
+        2,
+        47
+      ]
+    ],
+    "overall_accuracy": 0.9595959595959596,
+    "kappa": 0.9191836734693877,
+    "macro_f1": 0.9595918367346938,
+    "mangrove_precision": 0.9591836734693877,
+    "mangrove_recall": 0.9591836734693877,
+    "mangrove_f1": 0.9591836734693877
+  },
+  "delta_macro_f1": 0.01011750785850718
+}

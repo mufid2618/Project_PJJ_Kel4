@@ -1,0 +1,22 @@
+{
+  "year": 2023,
+  "status": "PASS",
+  "infinite": 0,
+  "partial_nodata": 0,
+  "invalid_class": 0,
+  "outside_baseline": 0,
+  "bad_slope": 0,
+  "bad_ndvi": 0,
+  "bad_count": 0,
+  "ndvi_mismatch": 0,
+  "evi_mismatch": 0,
+  "count_mismatch": 0,
+  "original_valid_pixels": 1700055,
+  "paired_valid_pixels": 1700055,
+  "nan_values": 105338016,
+  "pilot_sha256": "337c70467d32559cc71efe461b02fea9be7c4eceedd85c401c72f233f56b685d",
+  "annual_sha256": "ca417e086d43376d24ba3d6093db7fe031b4b1f926b54806ff4cee9b441c1c94",
+  "overlap_sha256": "01d0cfc38dfaec18c2d937cc5c4cffb300e0038e17f19123f24fb18b5c0b9d97",
+  "band_names_present": true,
+  "note": "NaN on wholly missing pixels accepted; no files modified. Task metadata is not proof of raster provenance."
+}

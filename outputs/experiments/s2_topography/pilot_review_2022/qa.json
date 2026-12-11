@@ -1,0 +1,22 @@
+{
+  "year": 2022,
+  "status": "PASS",
+  "infinite": 0,
+  "partial_nodata": 0,
+  "invalid_class": 0,
+  "outside_baseline": 0,
+  "bad_slope": 0,
+  "bad_ndvi": 0,
+  "bad_count": 0,
+  "ndvi_mismatch": 0,
+  "evi_mismatch": 0,
+  "count_mismatch": 0,
+  "original_valid_pixels": 1516874,
+  "paired_valid_pixels": 1516874,
+  "nan_values": 105338016,
+  "pilot_sha256": "432d384c0a151eafee175a4aa62c75bf3b9ae6fb74fa798f4b8b7271ef7ce1e0",
+  "annual_sha256": "e2cec04601e8ce5f3f42d5a60ffe6e368dddd2054428f0c1e287f47c4985d9e0",
+  "overlap_sha256": "5e786dfc48fcdc298cacbd71144cc0d6b6d988b51b3b608d7b7a399392d60baf",
+  "band_names_present": true,
+  "note": "NaN on wholly missing pixels accepted; no files modified. Task metadata is not proof of raster provenance."
+}

@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "infinite": 0,
+  "partial_nodata": 0,
+  "invalid_class": 0,
+  "outside_baseline": 0,
+  "bad_slope": 0,
+  "bad_ndvi": 0,
+  "bad_count": 0,
+  "ndvi_mismatch": 0,
+  "evi_mismatch": 0,
+  "count_mismatch": 0,
+  "original_valid_pixels": 1596524,
+  "paired_valid_pixels": 1596524,
+  "nan_values": 105338016,
+  "pilot_sha256": "55ddebad5a008526c62f2be029ad046cd5143111dc32bd81dfd0bd958a0dd97f",
+  "annual_sha256": "1392a16e58333b91bad7c85e09d6eafb98efddab3bfad1e46375c1a274964c7a",
+  "overlap_sha256": "6988e36f569e38c1d2bc490ca33fc7e8c54772a599bd0a5e8bbd05e7eb943ab7",
+  "band_names_present": true,
+  "note": "NaN on wholly missing pixels accepted; no files modified. Task metadata is not proof of raster provenance."
+}

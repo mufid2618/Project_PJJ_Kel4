@@ -1,0 +1,22 @@
+{
+  "year": 2020,
+  "status": "PASS",
+  "infinite": 0,
+  "partial_nodata": 0,
+  "invalid_class": 0,
+  "outside_baseline": 0,
+  "bad_slope": 0,
+  "bad_ndvi": 0,
+  "bad_count": 0,
+  "ndvi_mismatch": 0,
+  "evi_mismatch": 0,
+  "count_mismatch": 0,
+  "original_valid_pixels": 1731751,
+  "paired_valid_pixels": 1731751,
+  "nan_values": 105338016,
+  "pilot_sha256": "faeb182e9a47a96ce7ba05c0094ca22a66f40f3bb9a98acaac1eee8e1a660739",
+  "annual_sha256": "86055e12b58baf7f0c8537224ac9faad482e20f46900c9ee068f2338e8248a80",
+  "overlap_sha256": "dfbc637e9b08c68162a4de654b9c90cb9ad541ba2b242964bacdceb670257655",
+  "band_names_present": true,
+  "note": "NaN on wholly missing pixels accepted; no files modified. Task metadata is not proof of raster provenance."
+}

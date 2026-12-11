@@ -1,0 +1,112 @@
+{
+  "year": 2025,
+  "raw_scenes": 136,
+  "sample_support": {
+    "train": {
+      "requested": 288,
+      "s1_valid": 288,
+      "paired_valid": 288,
+      "terrain_missing": 0,
+      "s1_class_counts": {
+        "0": 140,
+        "1": 148
+      },
+      "paired_class_counts": {
+        "0": 140,
+        "1": 148
+      },
+      "missing_sample_ids": []
+    },
+    "val": {
+      "requested": 97,
+      "s1_valid": 97,
+      "paired_valid": 97,
+      "terrain_missing": 0,
+      "s1_class_counts": {
+        "0": 47,
+        "1": 50
+      },
+      "paired_class_counts": {
+        "0": 47,
+        "1": 50
+      },
+      "missing_sample_ids": []
+    }
+  },
+  "S1_matched": {
+    "n_requested": 97,
+    "n_valid": 97,
+    "confusion_matrix": [
+      [
+        44,
+        3
+      ],
+      [
+        3,
+        47
+      ]
+    ],
+    "overall_accuracy": 0.9381443298969072,
+    "kappa": 0.8761702127659574,
+    "macro_f1": 0.9380851063829787,
+    "mangrove_precision": 0.94,
+    "mangrove_recall": 0.94,
+    "mangrove_f1": 0.94
+  },
+  "S2": {
+    "n_requested": 97,
+    "n_valid": 97,
+    "confusion_matrix": [
+      [
+        45,
+        2
+      ],
+      [
+        2,
+        48
+      ]
+    ],
+    "overall_accuracy": 0.9587628865979382,
+    "kappa": 0.9174468085106384,
+    "macro_f1": 0.9587234042553192,
+    "mangrove_precision": 0.96,
+    "mangrove_recall": 0.96,
+    "mangrove_f1": 0.96
+  },
+  "S1_original_validation": {
+    "n_requested": 97,
+    "n_valid": 97,
+    "confusion_matrix": [
+      [
+        45,
+        2
+      ],
+      [
+        2,
+        48
+      ]
+    ],
+    "overall_accuracy": 0.9587628865979382,
+    "kappa": 0.9174468085106384,
+    "macro_f1": 0.9587234042553192,
+    "mangrove_precision": 0.96,
+    "mangrove_recall": 0.96,
+    "mangrove_f1": 0.96
+  },
+  "delta_macro_f1": 0.020638297872340505,
+  "s1_signature": {
+    "config\\project.json": "8d2907a6edbf1ffc7280369baa78d28326257e4a61de1a7b60c2ef5c82e88ce3",
+    "data\\processed\\aoi\\aoi.geojson": "0a5c83a586c119b3baf1b1c30c719fec5d5733058cda2b24f2ad81a9fdccce74",
+    "data\\processed\\samples\\train.geojson": "daf1d6c6dd334a0a059ebeabb69426a8524ed41239b2d0670581ca175c4f5e21",
+    "data\\processed\\samples\\val.geojson": "a9fd8d94a51c55343f6d2c826d31feb8710358438f539a2bb9373fee9e4b5214",
+    "src\\preprocess.py": "675ff08710916327147190c18a52c1e7f6cd8b6d5fc0194f92083e239e78e2e6",
+    "src\\model.py": "c0d0874c5083b49e1352480a23c88bacf9300b98440e52892b98acd464f62519"
+  },
+  "terrain": {
+    "dataset": "USGS/SRTMGL1_003",
+    "slope": "ee.Terrain.slope native DEM",
+    "resampling": "nearest",
+    "missing": "excluded from both paired models"
+  },
+  "script_sha256": "8efa3150a6fc01a5c510cdc31d4991965f2465ab1b563f57ae7d3c871f2de93a"
+}

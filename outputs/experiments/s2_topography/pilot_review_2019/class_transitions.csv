@@ -1,0 +1,3 @@
+region,paired_valid_ha,removed_mangrove_ha,added_mangrove_ha,retained_mangrove_ha,removed_rf_only_ha,removed_overlap_ha,added_gmw_ha,added_outside_gmw_ha,original_vs_matched_disagreement_ha
+mainland,39825.88,74.12,72.16,2933.84,61.92,12.2,15.08,57.08,120.52
+bawean,29521.4,208.2,8.6,1250.44,207.16,1.04,1.56,7.04,43.72
