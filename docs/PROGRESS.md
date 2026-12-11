@@ -1,47 +1,24 @@
-# Log progres penelitian — 10 Desember 2026
+# Progres penelitian A1–A6
 
-## Pembagian awal dan kontribusi aktual
-PIC adalah pengelompokan pekerjaan, bukan bukti siapa yang mengerjakan. Berdasarkan keputusan pengguna, pengerjaan teknis saat ini dilakukan Mufid Dhamarjati Kusuma. Review anggota lain dan kontribusi nonteknis dicatat bila benar-benar dilakukan; akses IAM anggota ditunda.
 
-| Bagian | PIC awal | Status aktual | bukti |
-|---|---|---|---|
-| A1 — AOI/setup/integrasi | Mufid | Persiapan selesai; integrasi akhir dan metadata lengkap belum | AOI, GPKG, CSV, test_gee.py |
-| A2 — Preprocessing/indeks | Tanti Eka Lestari | Ketersediaan S2 awal selesai; QA pilot berikutnya | test_gee.py dan output terminal |
-| A3 — Sampling/validasi | Nicolaus Narindra Lianto | Referensi GMW selesai; label dan evaluasi belum | 7 GPKG, reference_validation.csv |
-| A4 — RF | Zaka Ahmad Ghofari | Starter tersedia; eksperimen belum teruji | Belum ada hasil aktual |
-| A5 — Change/statistik/peta | Dimas Hafid Fathoni | Starter tersedia; hasil RF belum tersedia | Belum ada hasil perubahan RF |
-| A6 — WebGIS | Rasyid Tri Sasongko | Starter tersedia; integrasi hasil belum | Belum ada hasil WebGIS tervalidasi |
+| Tahap | PIC awal | Hasil aktual | Dokumentasi |
+| --- | --- | --- | --- |
+| A1 | Mufid Dhamarjati Kusuma | AOI, referensi, grid dan akses GEE selesai | [A1](PROGRESS_A1.md) |
+| A2 | Tanti Eka Lestari | 7 komposit V2 lolos QA numerik | [A2](PROGRESS_A2.md) |
+| A3 | Nicolaus Narindra Lianto | 3376 sampel final; review visual sebagian | [A3](PROGRESS_A3.md) |
+| A4 | Zaka Ahmad Ghofari | S0/S1, lock, test S1; S2 eksploratif, semua raster lolos QA | [A4](PROGRESS_A4.md) |
+| A5 | Dimas Hafid Fathoni | Analisis S1/S2, 29 peta dan 9 grafik S2 | [A5](PROGRESS_A5.md) |
+| A6 | Rasyid Tri Sasongko | WebGIS S1/S2, production build berhasil | [A6](PROGRESS_A6.md) |
 
-## A1 — Tahapan yang sudah dilakukan
-- Setup repo, Python/venv, dependensi, raw ADM2 dan GMW 2019–2025; hasil terpotong sudah di-push, raw global tidak dilacak.
-- Ekstraksi batas admin Gresik; GeoJSON dan shapefile tersedia. Kandidat awal 3 km/1 km (53.994,94 ha); disempurnakan menjadi 5 km/1 km (68.900,83 ha).
-- Preview seluruh tahun dan perluasan lokal dengan padding 500 m: referensi gabungan terlewat 35,643 ha; tambahan 630,102 ha; final 69.530,930 ha (695,3093 km²). Preview akhir 0 ha terlewat di dalam admin.
-- Final `data/processed/aoi/aoi.geojson` dan shapefile; QA visual via `outputs/maps/aoi_interactive.html` dan `reference_interactive.html`.
-- Registrasi GEE noncommercial Community Tier, `.env` lokal, autentikasi dan pengujian. Luas GEE default 69.831,83 ha; GEE UTM 49S 69.530,92953354493 ha, konsisten dengan GeoPandas pada tiga desimal. Gunakan UTM 49S untuk luas.
-- `src/test_gee.py` sudah tersedia di main; uji koneksi berhasil menurut terminal pengguna. Jangan commit `.env` atau token.
+## Bukti pengujian dan publikasi
 
-## A2/A3 — Bukti persiapan data
-Angka berikut menggunakan titik sebagai pemisah desimal sebagaimana CSV. S2 SR Harmonized: 1 Mei inklusif sampai 1 November eksklusif; jumlah granule sebelum mask. Referensi GMW v4.1.12: luas hasil potong pada AOI tetap, bukan hasil RF.
+- Python `compileall` berhasil; `pytest -v`: 4 passed, 2 PendingDeprecationWarning Rasterio (37,63 s).
+- TypeScript dan Vite production build berhasil: 72 modul, 3,51 s.
+- Sembilan commit teknis dan dokumentasi telah tersinkron sampai `ec41d02`; README berikutnya sudah tersedia di branch `main`.
+- Data WebGIS di luar Git; pengguna demo mengikuti [panduan WebGIS](../README.md#cara-menjalankan-webgis).
 
-| Tahun | Granule S2 | GMW total (ha) | Dalam admin (ha) | Luar admin (ha) | Luar AOI (ha) | Validasi referensi |
-|---|---:|---:|---:|---:|---:|---|
-| 2019 | 110 | 2736.708 | 2136.118 | 600.590 | 0 | PASS |
-| 2020 | 112 | 2922.011 | 2215.104 | 706.907 | 0 | PASS |
-| 2021 | 111 | 3021.177 | 2259.846 | 761.331 | 0 | PASS |
-| 2022 | 111 | 3140.941 | 2264.883 | 876.058 | 0 | PASS |
-| 2023 | 110 | 3256.685 | 2280.149 | 976.536 | 0 | PASS |
-| 2024 | 111 | 3453.386 | 2377.054 | 1076.332 | 0 | PASS |
-| 2025 | 136 | 3807.612 | 2666.005 | 1141.606 | 0 | PASS |
+## Pekerjaan yang masih terbuka
 
-Total S2: 801 granule. Seluruh geometri valid dan ketujuh tahun PASS. Sumber: `data/processed/reference/reference_area.csv`, `reference_validation.csv`, `src/test_gee.py` dan output terminal pengguna. AOI menggunakan proxy garis pantai ADM2 dan GMW historis untuk refinement; area luar admin tidak otomatis merupakan wilayah resmi Gresik. Validasi geometri bukan validasi akurasi klasifikasi. Penggunaan GMW untuk AOI/label perlu diakui sebagai keterbatasan independensi.
+Metadata tanggal akses/lisensi, pemeriksaan visual seluruh peta, uji penerimaan browser dan demo clone bersih pada laptop lain, backup data privat, laporan serta presentasi. S2 belum memiliki test independen. Lihat [FINAL_STATUS.md](FINAL_STATUS.md), [TODO.md](../TODO.md) dan [LIMITATIONS.md](LIMITATIONS.md).
 
-## Tahap berikutnya
-1. A2: jalankan `python -m src.pipeline check --years 2019 2022 2025`, evaluasi Cloud Score+, coverage, mask dan observasi valid; lalu preview komposit, NDVI/EVI. Catat bukti QA sebelum tujuh tahun.
-2. A3: label, split blok, validasi sampel; lengkapi metadata sumber aktual yang masih kosong.
-3. A4: eksperimen S0/S1, lock dengan validation, evaluasi test dan ekspor.
-4. A5/A6: statistik, change detection, peta, WebGIS; integrasi, laporan dan video.
-
-## Format pencatatan tambahan
-Tanggal | Bagian A1–A6 | Pekerjaan | Pelaksana aktual | File/perintah/bukti | Status | Kendala/review
-
-Jangan mengisi status selesai tanpa hasil nyata. Jangan menyatakan review, metrik, coverage, kontribusi anggota atau hasil RF yang belum ada.
+Riwayat tahap awal: [log progres sebelum perapian](https://github.com/mufid2618/Project_PJJ_Kel4/blob/593d8e2/docs/PROGRESS.md).

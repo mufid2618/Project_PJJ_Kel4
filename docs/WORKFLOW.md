@@ -1,10 +1,15 @@
-# Workflow 7 hari
+# Workflow pemeliharaan dan finalisasi
 
-Gunakan `TODO.md` sebagai backlog dan `PROGRESS.md` untuk bukti. Pembagian PIC/branch/reviewer merupakan rencana awal; pelaksana teknis saat ini Mufid. Commit lokal dapat dilakukan secara bertahap di main sesuai alur yang sudah dipakai, atau branch fitur/PR kecil bila diperlukan. Jangan klaim reviewer atau pelaksana lain tanpa bukti. Mulai dari `main` terbaru; `git switch -c feat/nama-tugas`; commit dengan ID (contoh `feat: A2-02 mask clouds`); `git push -u origin feat/nama-tugas`. PR berisi perubahan, cara menguji, file output (link storage bila besar), screenshot/QA, kendala. Jangan commit test labels sebelum lock. Tidak ada force push main. Standup 10–15 menit per hari: selesai, target, blocker, bantuan. H1 freeze kontrak, H3 freeze model, H5 freeze output, H6 freeze fitur, H7 hanya perbaikan kritis.
+Tahapan A1–A6 telah menghasilkan luaran teknis. [TODO](../TODO.md) adalah checklist akhir; [PROGRESS](PROGRESS.md) adalah status per bagian. Riwayat sprint awal disimpan dalam Git. PIC adalah pembagian awal; kontribusi aktual hanya dicatat dengan bukti.
 
-## Prioritas dan mitigasi
-- P0: proposal, data, preprocessing, indeks, RF, test, perubahan, peta, laporan, video. P1: web lokal; P2: hosting/fitur tambahan. Jika H3 pilot gagal, seluruh anggota bantu data/sampling, jangan menambah fitur web. Jika GEE task lambat, prioritaskan 2019 dan 2025, lalu tahun tengah; catat missing epoch dan konsultasikan penyesuaian.
-- Cek input, hasil, NoData, coverage, split, data source dan task status. Test lokal `python -m pytest -q`; UI `npm run build`; test manual dari clean clone. Hasil nyata harus bisa dibandingkan dengan raster, peta Python/Folium dan tabel. Simpan data besar terpisah dengan checksum, daftar path, hak akses; jangan commit kunci/akun.
+## Aturan pemeliharaan
 
-## Laporan/video
-Pembagian materi awal (bukan catatan kontribusi aktual): A1 pendahuluan, AOI, integrasi; A2 data/preprocessing/indeks; A3 sampling/akurasi; A4 model/eksperimen; A5 hasil peta/statistik/pembahasan; A6 WebGIS dan demo. Semua review kesimpulan, keterbatasan, referensi, kontribusi. Video: pembuka topik, jurnal dan AOI, preprocessing, model dan evaluasi, hasil perubahan, demo jika siap, kesimpulan. Durasi mengikuti dosen; jangan mengarang hasil atau menyatakan hosting wajib. Backup laporan dan video sebelum deadline.
+1. Backup hasil dan data privat. Jangan edit input lock S1/S2 tanpa run baru.
+2. Untuk perubahan dokumentasi/frontend, gunakan `git status`, staging selektif, `git diff --cached --check`, `git diff --cached --stat`.
+3. Python: `python -m compileall -q src`, `python -m pytest -v`. Frontend: `cd web`, `npm ci`, `npm run build`; uji browser bila menyentuh UI.
+4. Jangan commit `.env`, credential, test privat, raster besar, metadata task, atau `web/public/data/`. Cek daftar file dan izin distribusi. Tidak perlu force push.
+5. Untuk reproduksi gunakan [FINAL_RUNBOOK](FINAL_RUNBOOK.md); untuk demo tanpa komputasi gunakan [web/README.md](../web/README.md).
+
+## Luaran akademik
+
+Periksa visualisasi, metodologi, metadata, laporan, slide, demo dan tanya jawab. Nyatakan bahwa S2 validation eksploratif; tidak memiliki test independen baru. Jangan mengklaim semua label diverifikasi atau semua anggota mengerjakan teknis tanpa catatan. Rujukan lama: [workflow sprint](https://github.com/mufid2618/Project_PJJ_Kel4/blob/593d8e2/docs/WORKFLOW.md).

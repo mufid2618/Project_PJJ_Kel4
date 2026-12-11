@@ -1,1 +1,9 @@
 dataset,version,year,source_url,access_date,license,local_path,notes
+geoBoundaries ADM2 Indonesia,Versi rilis aktual belum dikonfirmasi,Batas referensi,https://www.geoboundaries.org/api/current/gbOpen/IDN/ADM2/,,Belum diverifikasi,data/raw/boundaries/geoBoundaries-IDN-ADM2.geojson,Ekstraksi Gresik; cek metadata sumber lokal
+Global Mangrove Watch,v4.1.12,2019–2025,https://doi.org/10.5281/zenodo.21346457,,Belum diverifikasi,data/raw/mangrove/mangrove_YYYY.gpkg,Referensi AOI dan label; bukan ground truth
+Sentinel-2 SR Harmonized,COPERNICUS/S2_SR_HARMONIZED,2019–2025,https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S2_SR_HARMONIZED,,Belum diverifikasi,GEE; outputs/preview/preview_YYYY.tif,801 granule sebelum mask
+Cloud Score+,GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED,2019–2025,https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_CLOUD_SCORE_PLUS_V1_S2_HARMONIZED,,Belum diverifikasi,GEE,cs_cdf threshold 0.60
+SRTM DEM,USGS/SRTMGL1_003,DEM statis,https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003,,Belum diverifikasi,GEE,Elevasi dan slope S2
+Esri World Imagery,Basemap online,Dinamis,https://www.esri.com/en-us/arcgis/products/arcgis-world-imagery/overview,,Belum diverifikasi,web/src/App.tsx,Konteks tampilan; ikuti atribusi peta
+OpenStreetMap,Basemap online,Dinamis,https://www.openstreetmap.org/copyright,,Belum diverifikasi,web/src/App.tsx,Konteks tampilan
+Foto banner mangrove,"Pemerintah Jawa Timur (2023), menurut SOURCE.md",2023,https://commons.wikimedia.org/wiki/File:Mangrove_Ujungpangkah_Gresik.jpg,,Belum diverifikasi,web/public/images/mangrove-gresik.jpg,Konfirmasi kecocokan foto aktual dan izin distribusi

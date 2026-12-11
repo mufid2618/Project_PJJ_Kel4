@@ -1,30 +1,46 @@
-# Mangrove Gresik — WebGIS dashboard
+# WebGIS Mangrove Gresik — panduan pengguna
 
-Patch untuk projek yang sudah ada. Gabungkan isi folder `src/` dan `web/` ke root projek. Jangan hapus folder public/data lama atau mengubah config, preprocessing, model, atau raster S1. Pertahankan package.json, package-lock.json, tsconfig dan main.tsx yang sudah ada.
+Website menampilkan hasil penelitian 2019–2025, dengan S2 topografi sebagai default dan S1 original sebagai pembanding. **Tidak perlu Python, GEE, `.env`, database atau training ulang** untuk menjalankan paket siap pakai.
 
-## Menjalankan (PowerShell, dari root)
+## Persiapan dan instalasi
+
+1. Instal [Node.js](https://nodejs.org/) (disarankan 22 LTS), Git opsional bila memakai ZIP GitHub.
+2. Clone `git clone https://github.com/mufid2618/Project_PJJ_Kel4.git`.
+3. Unduh [data WebGIS](https://drive.google.com/drive/folders/12gVDrZVyTuQtTMJmfCj220JJIb5afRGe?usp=sharing) dan extract/salin seluruh paket agar struktur menjadi:
+
+```text
+web/public/
+├── images/        # dari GitHub
+└── data/          # dari Google Drive
+    ├── pro/
+    │   └── manifest.json
+    └── pro_s2/
+        └── manifest.json
+```
+
+Dari root repository:
 
 ```powershell
-python -m src.export_web_pro
-New-Item -ItemType Directory -Force web/public/images | Out-Null
-Invoke-WebRequest -Uri 'https://upload.wikimedia.org/wikipedia/commons/8/87/Mangrove_Ujungpangkah_Gresik.jpg' -OutFile web/public/images/mangrove-gresik.jpg
+Test-Path web/public/data/pro/manifest.json
+Test-Path web/public/data/pro_s2/manifest.json
 cd web
-npm install
-npm run build
+npm ci
 npm run dev
 ```
 
-Jika pengunduhan foto gagal, buka URL foto di browser dan simpan JPG sebagai `web/public/images/mangrove-gresik.jpg`. Situs juga mencoba URL asli sebagai fallback; jika jaringan gagal, banner tetap hijau solid. Foto asli: Pemerintah Jawa Timur (2023), [Mangrove Ujungpangkah Gresik](https://commons.wikimedia.org/wiki/File:Mangrove_Ujungpangkah_Gresik.jpg), Wikimedia Commons, ditandai public domain Indonesia. Foto ditampilkan menggunakan crop CSS; bukan citra hasil klasifikasi.
+Kedua manifest harus ada; pertahankan semua file overlay dan pendukung. Buka URL Vite (biasanya http://localhost:5173). Tekan Ctrl+C untuk berhenti. Build opsional: `npm run build` lalu `npm run preview`.
 
-Exporter menghasilkan `web/public/data/pro/` terpisah dari paket lama. Ia memeriksa signature S1, status/checksum QA annual, grid, dan luas mangrove annual; tidak mengubah raster. File overlap dan analisis tambahan berasal dari output lokal yang sudah dibuat; tidak ada angka dummy. Data S2 belum digunakan sebagai hasil akhir; ringkasan eksperimen opsional tersedia sebagai unduhan. Data QA/tabel dan GeoJSON bukan publikasi otomatis; jalankan lokal. Tambahkan `web/public/data/pro/` ke `.gitignore` bila paket lokal tidak ingin dipush. Jangan commit raster besar.
+## Penggunaan
 
-## Overlay
+Pilih model, tahun, wilayah (Gresik, Bawean, seluruh AOI), layer dan opacity. Gunakan menu analisis, evaluasi, metodologi, data dan tentang. Basemap Esri/OSM butuh internet; overlay berasal dari hasil penelitian, bukan live GEE. S1 memakai test agreement GMW, S2 validation eksploratif. Grafik dan area dihitung sebelumnya, bukan dari layar.
 
-- PNG RGBA regional diproyeksikan ke EPSG:3857, dengan batas geografis aktual. Resolusi mendekati grid sumber untuk masing-masing region; batas 3000 piksel per sisi untuk tampilan. Tidak mengubah data ilmiah. Klasifikasi/indeks memakai nearest untuk menghindari kelas semu; CSS pixelated.
-- Default: mangrove hijau terang, non-mangrove transparan; mode dua kelas menampilkan non-mangrove. NoData dan luar AOI transparan. Peta satelit Esri membutuhkan internet; ini bukan komposit Sentinel-2 tahunan. Batas AOI ditampilkan terpisah, batas admin opsional.
-- Default zoom daratan Gresik untuk memperlihatkan detail. Pilih Bawean atau seluruh AOI; Bawean tetap di utara sesuai koordinat, bukan dipindah seperti mockup. Navigasi wilayah merupakan inset kontrol, bukan peta inset geografis.
-- Grafik dan tabel menggunakan statistik aktual; net change pada common valid area bukan selisih luas tahunan. Akurasi S1 adalah kesesuaian test GMW-derived, bukan akurasi independen seluruh peta.
+## Troubleshooting
 
-## Batas uji
+- Manifest tidak ditemukan: periksa folder `web/public/data/`, jangan nested `data/data/`.
+- Peta dasar kosong: cek jaringan; jangan menyimpulkan raster penelitian hilang hanya karena basemap gagal.
+- Instalasi/build gagal: cek Node.js, jalankan `npm ci` di folder `web`, baca error terminal.
+- Hasil tidak berubah: cek paket model yang sesuai, reload; build ulang untuk production preview.
 
-Python exporter dan TSX diperiksa sintaksnya; uji browser/build lengkap harus dilakukan di laptop karena lingkungan pembuatan paket tidak memiliki dependensi npm React/Leaflet dan akses jaringan. Data raster aktual tidak tersedia di lingkungan pembuatan paket. Jika muncul error, kirim output terminal `npm run build` atau exporter.
+## Untuk pengembang
+
+Generate ulang paket hanya bila backup penelitian lengkap; [README_S2.md](README_S2.md) dan [FINAL_RUNBOOK](../docs/FINAL_RUNBOOK.md). Build terakhir berhasil, uji browser lengkap pada laptop anggota belum dikonfirmasi. [Panduan root lengkap](../README.md#cara-menjalankan-webgis).

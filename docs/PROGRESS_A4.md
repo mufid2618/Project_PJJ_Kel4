@@ -36,3 +36,8 @@ Gabungan TN=322, FP=10, FN=19, TP=327; OA 649/678=95,72%. Ini agreement sampel r
 Ketujuh GeoTIFF tersedia. Ekspor awal 2019 dibatalkan dan diulang. Metadata NoData -9999, tetapi NaN ditemukan pada piksel tidak valid seluruh band. Diagnostik menunjukkan tidak ada Infinity, kelas finite invalid, partial NoData atau mismatch mask preview V2. `normalize_annual_nodata.py` mengganti 60.193.152 nilai NaN per raster (empat band), mempertahankan nilai lainnya; `original_gee/` adalah cadangan asli. `check_annual_rasters.py` PASS tujuh tahun: mismatch mask, NDVI/EVI/count semuanya nol. EVI ekstrem dicatat tanpa clipping.
 
 Bukti `annual_nodata_normalization.csv`, `annual_raster_qa.csv`, task JSON lokal. QA numerik bukan validasi akurasi atau bukti asal ekspor. Untuk eksperimen S2 lihat EXPERIMENT_TOPOGRAPHY.md.
+
+
+## Navigasi
+
+[A3 — Sampling](PROGRESS_A3.md) · [Eksperimen topografi S2](EXPERIMENT_TOPOGRAPHY.md) · [A5 — Analisis](PROGRESS_A5.md)

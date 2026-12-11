@@ -13,20 +13,37 @@ Git menyimpan source, config, data proses terpilih, tabel dan manifest. Backup t
 
 Task JSON sengaja di-ignore, tetapi dibutuhkan script final S2. Jangan menghapusnya atau membuat task ID palsu. Manifest final merujuk raster yang tidak ikut Git: clean clone tanpa backup tidak cukup untuk regenerasi. Simpan file asli, hash, hak akses dan lokasi backup. Jangan membagikan kredensial atau test privat.
 
-## 2. Workspace saat ini: uji dan demo (tanpa GEE)
+## 2. Demo siap pakai dan regenerasi (dua jalur berbeda)
+
+### 2.1 Pengguna WebGIS
+
+Clone repository, unduh paket [Google Drive](https://drive.google.com/drive/folders/12gVDrZVyTuQtTMJmfCj220JJIb5afRGe?usp=sharing), salin seluruh `pro/` dan `pro_s2/` ke `web/public/data/`, lalu dari root:
+
+```powershell
+cd web
+npm ci
+npm run dev
+```
+
+Tidak perlu Python, GEE, `.env`, raster penelitian, atau exporter. Lihat [panduan root](../README.md#cara-menjalankan-webgis).
+
+### 2.2 Pemilik data penelitian lengkap
+
+Jika perlu memeriksa dan membuat ulang paket data (bukan untuk demo biasa):
 
 ```powershell
 python -m pytest -q
 python -m src.check_annual_rasters
-# Hanya bila paket pro belum tersedia:
+# Hanya bila perlu regenerasi paket S1:
 # python -m src.export_web_pro
 python -m src.export_web_s2
 cd web
+npm ci
 npm run build
 npm run dev
 ```
 
-Exporter S2 memerlukan final_analysis termasuk raster, manifest, validation JSON dan tabel. Peta ilmiah disalin jika tersedia. Uji browser pada dua model. Bila dependensi belum terpasang jalankan npm install. Kembali `cd ..` sebelum Python/Git.
+Exporter memerlukan raster, manifest, tabel, QA dan input terkunci yang lengkap. Jangan menjalankan pada clone yang hanya memiliki paket demo. Kembali `cd ..` sebelum Python/Git.
 
 ## 3. Reproduksi baseline S1 (salinan workspace)
 

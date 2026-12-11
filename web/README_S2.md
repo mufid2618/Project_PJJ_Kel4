@@ -1,13 +1,18 @@
-# WebGIS S1 / S2
+# WebGIS — kontrak S1/S2 dan exporter
 
-Merge this patch with the existing repository. Existing photo, package.json, package-lock.json and S1 exporter remain untouched. App defaults to S2. Run from root:
+Pengguna biasa ikuti [README.md](README.md); paket [Google Drive](https://drive.google.com/drive/folders/12gVDrZVyTuQtTMJmfCj220JJIb5afRGe?usp=sharing) tidak memerlukan GEE atau Python.
+
+## Regenerasi (pemilik hasil penelitian)
+
+Dari root, dengan raster, QA, manifest, validation JSON dan input terkunci yang lengkap:
 
 ```powershell
-python -m src.export_web_pro # only if S1 data not already generated
+python -m src.export_web_pro
 python -m src.export_web_s2
 cd web
+npm ci
 npm run build
 npm run dev
 ```
 
-S2 data goes into web/public/data/pro_s2, S1 uses pro. Both are generated locally. S2 is exploratory validation (670 samples), S1 held-out reference agreement (678 samples); do not compare those metrics as a controlled experiment. Paired validation table compares S1 matched/S2. Map layers are reprojected display rasters, not scientific area calculations. Figures are copied from final_figures when available.
+Jalankan exporter hanya bila perlu; paket S1 `pro/`, S2 `pro_s2/`, terpisah dan di-ignore. S2 default; manifest dibaca dari paket aktif. S1 original test 678 sampel, S2 exploratory validation 670 sampel; perbandingan terkontrol memakai S1 matched. Raster tampilan EPSG:3857 bukan dasar hitungan luas. Jangan edit input lock atau menghapus backup; lihat [FINAL_RUNBOOK](../docs/FINAL_RUNBOOK.md).

@@ -1,20 +1,39 @@
-# Arsitektur
+# Arsitektur sistem dan alur data
+
+## 1. Pipeline ilmiah dan WebGIS
 
 ```mermaid
 flowchart TD
-  A[ADM2 + AOI + label GMW/interpretasi] --> C[Python / GEE]
-  B[Sentinel-2 + Cloud Score+] --> C
-  C --> D[Komposit + NDVI EVI]
-  D --> E[RF train / validation / test]
-  E --> F[Batch export Drive GeoTIFF]
-  F --> G[Python rasterio: luas, change, indeks]
-  G --> H[Peta Python dan laporan/video]
-  G --> I[PNG / CSV / manifest JSON]
-  I --> J[React TypeScript + Leaflet lokal]
+ A[ADM2 dan GMW] --> B[AOI tetap dan grid 20 m]
+ B --> C[Sentinel-2 V2: masking dan komposit]
+ B --> D[Sampling blok 1 km]
+ C --> E[NDVI dan EVI]
+ D --> F[RF S0 dan S1]
+ E --> F
+ F --> G[Lock S1 dan test referensi]
+ G --> H[Ekspor dan QA S1]
+ H --> I[Audit spasial Bawean]
+ J[SRTM elevasi dan slope] --> K[RF S2]
+ I --> K
+ E --> K
+ D --> K
+ K --> L[Validation dan QA S2]
+ H --> M[Analisis lokal S1]
+ L --> N[Analisis lokal S2]
+ M --> O[Exporter pro]
+ N --> P[Exporter pro_s2]
+ O --> Q[Paket data siap pakai]
+ P --> Q
+ Q --> R[React TypeScript Leaflet]
 ```
 
-- Python memakai GEE untuk komputasi satelit/ML; GEE task tidak otomatis menjadi file lokal. Unduh ke path kontrak setelah status COMPLETED. A1 mencatat task ID, config, versi, sumber dan checksum.
-- `src/preprocess.py`, `model.py`, `pipeline.py`: operasi GEE. `check_samples.py`, `split_samples.py`, `prepare_aoi.py`, `prepare_coastal_aoi.py`, `refine_coastal_aoi.py`, `prepare_reference.py`, `validate_reference.py`: input/validasi lokal. `visualize_aoi.py`, `visualize_reference.py`: QA peta Folium. `test_gee.py`: uji koneksi, luas UTM dan ketersediaan citra awal. `analyze.py`: hitungan lokal pada grid tetap. `export_web.py`: artefak display. `tests/`: uji offline. `notebooks/`: narasi eksperimen; panggil modul src, bukan logika duplikat.
-- `data/raw/`, `data/processed/`, `outputs/`: data/hasil lokal; Git melacak metadata/template dan hasil AOI/referensi terpotong serta peta QA yang sudah tersedia; data raw global dan GeoTIFF besar tetap lokal. `reports/`: draft laporan, peta final bisa dibagikan di luar Git.
-- `web/`: Vite React TypeScript, Leaflet. Fetch JSON/PNG dari static folder; tidak ada API key, login, DB atau server Python saat demo. Peta offline tanpa basemap; basemap online opsional bila ditambahkan dengan atribusi. npm dev server adalah server lokal saja.
-- Hosting opsional. Jangan commit credential, raw GMW, file TIFF besar, node_modules atau venv. Lock dependency setelah install nyata. Lihat RUNBOOK.
+## 2. Lapisan tanggung jawab
+
+| Lapisan | Teknologi | Keluaran |
+| --- | --- | --- |
+| Komputasi cloud | GEE, Sentinel-2, SRTM, Smile RF | GeoTIFF melalui Drive |
+| Analisis ilmiah lokal | Python, GeoPandas, Rasterio, NumPy, Matplotlib | Luas, indeks, perubahan, QA, tabel dan peta |
+| Publikasi data | Exporter Python | JSON, CSV, GeoJSON, PNG dalam `pro/` dan `pro_s2/` |
+| Presentasi | React 18, TypeScript, Vite, Leaflet | Peta interaktif, statistik, unduhan |
+
+GEE tidak diakses browser. Exporter dijalankan pemilik hasil, tidak oleh pengguna demo. WebGIS menggunakan fetch berkas lokal lewat server Vite; basemap online memerlukan jaringan. Tidak ada backend analisis, database, login, atau kredensial GEE di frontend. Overlay EPSG:3857 untuk display saja; luas dihitung dari grid analitis EPSG:32749. S2 default, S1 original pembanding; S1 matched hanya untuk perbandingan eksperimen. Lihat [DATA](DATA.md) dan [A6](PROGRESS_A6.md).

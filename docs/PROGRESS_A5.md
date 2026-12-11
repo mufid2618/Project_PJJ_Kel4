@@ -1,6 +1,6 @@
 # A5 — Analisis spasial-temporal dan visualisasi
 
-PIC Dimas Hafid Fathoni. S1 baseline tetap tersedia; S2 dianalisis pada folder terpisah.
+PIC awal Dimas Hafid Fathoni. S1 baseline tetap tersedia; S2 dianalisis pada folder terpisah.
 
 ## S1
 
@@ -17,3 +17,8 @@ Path: `outputs/experiments/s2_topography/final_analysis/`.
 - `manifest.json` berstatus exploratory_results. Sumber S1 dan pilot tidak diubah.
 
 `visualize_s2_final.py` memverifikasi manifest dan menghasilkan 7 klasifikasi, 7 NDVI, 7 EVI, 7 overlap, 1 change map dan 9 grafik (38 gambar), di `final_figures/maps` dan `final_figures/charts`. Hasil pembuatan dikonfirmasi terminal; inspeksi visual akhir seluruh gambar belum dikonfirmasi. Lihat RESULTS untuk angka utama. Gunakan legenda, skala, arah utara grid, pemisahan NoData/outside AOI dan skala indeks tetap; cek sebelum publikasi.
+
+
+## Navigasi
+
+[A4 — Model](PROGRESS_A4.md) · [Hasil penelitian](RESULTS.md) · [A6 — WebGIS](PROGRESS_A6.md)
