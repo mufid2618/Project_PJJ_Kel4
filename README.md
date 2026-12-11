@@ -1,43 +1,36 @@
 # Project PJJ — Kelompok 4 IF-A
 
-## Judul final
-Analisis Spasial-Temporal Perubahan Luas dan Kondisi Vegetasi Mangrove di Pesisir Kabupaten Gresik Tahun 2019-2025 Menggunakan Citra Sentinel-2, Indeks NDVI dan EVI, serta Algoritma Random Forest Berbasis Google Earth Engine.
+**Analisis Spasial-Temporal Perubahan Luas dan Kondisi Vegetasi Mangrove di Pesisir Kabupaten Gresik Tahun 2019–2025 Menggunakan Citra Sentinel-2, Indeks NDVI dan EVI, serta Algoritma Random Forest Berbasis Google Earth Engine.**
 
-Repositori penelitian aktif. Persiapan AOI, referensi GMW dan koneksi GEE telah berhasil; hasil klasifikasi belum tersedia. Target 7 hari. Web lokal opsional sebagai media visualisasi; tidak perlu hosting, database atau login.
+Penelitian pemetaan eksploratif dengan AOI pesisir tetap, komposit musiman Sentinel-2, Random Forest tahunan dan analisis spasial-temporal berbasis piksel. S1 merupakan baseline terkunci; S2 menambahkan elevasi dan kemiringan lereng untuk mengurangi kebingungan spektral di Bawean. WebGIS React/TypeScript/Leaflet berjalan lokal tanpa database, login atau backend analisis.
 
-## Mulai di sini
-- [TODO.md](TODO.md): pembagian awal 6 anggota, target harian dan checklist.
-- [PROGRESS.md](docs/PROGRESS.md): catatan hasil aktual, bukti dan pelaksana teknis per bagian.
-- [PROJECT.md](docs/PROJECT.md): metodologi, jurnal, batasan.
-- [DATA.md](docs/DATA.md): sumber, shapefile, sampel dan kontrak data.
-- [ARCHITECTURE.md](docs/ARCHITECTURE.md): alur sistem dan struktur.
-- [WORKFLOW.md](docs/WORKFLOW.md): Git, uji, laporan dan video.
-- [RUNBOOK.md](docs/RUNBOOK.md): perintah pemrosesan dari awal.
-- [decisions.md](docs/decisions.md): keputusan yang perlu dikunci.
+## Status per 11 Desember 2026
 
-## Quick start (Windows PowerShell)
-```powershell
- git clone https://github.com/mufid2618/Project_PJJ_Kel4.git
- cd Project_PJJ_Kel4
- py -3.11 -m venv .venv
- .\.venv\Scripts\Activate.ps1
- python -m pip install -r requirements.txt
- if (-not (Test-Path .env)) { Copy-Item .env.example .env }
- python -m pytest -q
-```
-Isi `EE_PROJECT` di `.env` dengan Cloud project noncommercial yang sudah aktif; jalankan `earthengine authenticate`, lalu `python -m src.test_gee`. Python 3.11/3.12 disarankan. Jalankan perintah dari root repository. Untuk frontend, gunakan Node 22 LTS atau versi kompatibel Vite.
+- AOI vektor 69.530,930 ha; grid 20 m UTM 49S, 69.531,12 ha berdasarkan pusat piksel.
+- Preprocessing V2 dan 3.376 sampel final tersedia; tujuh raster S1 dan tujuh raster S2 lolos QA numerik.
+- S1 test: 649/678 sesuai label referensi (95,72%). S2 validation eksploratif: 642/670 (95,82%); bukan test independen.
+- S2: luas teramati 4.265,04 ha (2019) dan 4.826,00 ha (2025); net change +868,92 ha pada area valid bersama 63.546,24 ha.
+- 29 peta dan sembilan grafik S2 berhasil dibuat. Pemeriksaan visual final, build/demo WebGIS terbaru, metadata sumber dan publikasi Git masih perlu konfirmasi.
+- Pelaksana teknis aktual: Mufid Dhamarjati Kusuma; PIC A1–A6 adalah pembagian awal, bukan bukti kontribusi anggota lain.
+
+## Dokumentasi
+- [Status final](docs/FINAL_STATUS.md) — status, PIC, keputusan, dan arsitektur terkini.
+- [A4](docs/PROGRESS_A4.md) — S0/S1, test dan QA; [Eksperimen topografi](docs/EXPERIMENT_TOPOGRAPHY.md) — S2.
+- [A5](docs/PROGRESS_A5.md) — analisis dan visualisasi; [Hasil](docs/RESULTS.md) — statistik penelitian.
+- [A6](docs/PROGRESS_A6.md) — WebGIS; [Panduan reproduksi terkini](docs/FINAL_RUNBOOK.md).
+- [Keterbatasan](docs/LIMITATIONS.md) — cakupan, label, metrik, interpretasi.
+- Riwayat: [A1](docs/PROGRESS.md), [A2/A3](docs/PROGRESS_A2_A3.md), [data](docs/DATA.md), [rancangan metodologi](docs/PROJECT.md), [arsitektur awal](docs/ARCHITECTURE.md), [workflow awal](docs/WORKFLOW.md), [keputusan awal](docs/decisions.md), [runbook awal](docs/RUNBOOK.md), [backlog awal](TODO.md). Rujuk status dan runbook terkini jika ada perbedaan.
+
+## Setup Windows (PowerShell)
 
 ```powershell
-cd web
-npm install
-npm run dev
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+python -m pytest -q
 ```
-Buka URL yang ditampilkan Vite. Starter menunjukkan status belum ada data, bukan angka simulasi. Untuk pemrosesan data ikuti RUNBOOK. WebGIS hanya memuat artefak lokal yang sudah dihasilkan; tidak butuh kredensial GEE.
 
-## Status per 10 Desember 2026
-- A1: batas administrasi, AOI tetap, shapefile, referensi GMW 2019–2025 dan pengujian GEE selesai. Luas AOI 69.530,930 ha (EPSG:32749), meliputi pesisir Gresik daratan, Bawean dan pulau sekitar.
-- Tersedia 801 granule Sentinel-2 SR untuk Mei–Oktober 2019–2025 sebelum cloud masking. Ini bukan ukuran coverage valid atau jumlah scene bebas awan.
-- A2: berikutnya QA dan komposit pilot 2019/2022/2025 melalui pipeline. A3–A6 dan integrasi akhir belum teruji dengan hasil nyata.
-- Pengerjaan teknis saat ini dilakukan Mufid; pembagian A1–A6 tetap mengikuti tanggung jawab awal. Akses IAM anggota ditunda. Catat pelaksana aktual, jangan menyamakan pembagian awal dengan kontribusi aktual.
-- Pengolahan menggunakan Python/GEE, GeoPandas, Rasterio, Matplotlib dan Folium tanpa QGIS. Data mentah global dan credential tetap lokal.
-- Lihat [PROGRESS.md](docs/PROGRESS.md) untuk bukti, statistik referensi dan batasan. Tidak ada klaim hasil Random Forest sebelum klasifikasi serta evaluasi selesai.
+Isi EE_PROJECT dan autentikasi GEE hanya untuk komputasi cloud. Analisis lokal memakai raster hasil ekspor. Clone saja tidak menyediakan raster besar, test privat, task JSON yang di-ignore atau data web hasil generate. Pulihkan dari backup sesuai FINAL_RUNBOOK. Jangan mengubah input yang terkunci atau mengulang tahap selesai pada workspace utama.
+
+Untuk demo setelah data dan backup yang diperlukan tersedia, jalankan exporter S1/S2 dari root, kemudian `cd web`, `npm install` bila perlu, `npm run build`, `npm run dev`. Basemap satelit memerlukan koneksi internet; peta overlay ilmiah berasal dari raster sendiri. Jangan memakai angka simulasi atau menyatakan akurasi lapangan dari agreement GMW.

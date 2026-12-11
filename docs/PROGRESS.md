@@ -3,11 +3,11 @@
 ## Pembagian awal dan kontribusi aktual
 PIC adalah pengelompokan pekerjaan, bukan bukti siapa yang mengerjakan. Berdasarkan keputusan pengguna, pengerjaan teknis saat ini dilakukan Mufid Dhamarjati Kusuma. Review anggota lain dan kontribusi nonteknis dicatat bila benar-benar dilakukan; akses IAM anggota ditunda.
 
-| Bagian | PIC awal | Status aktual | Pelaksana teknis / bukti |
+| Bagian | PIC awal | Status aktual | bukti |
 |---|---|---|---|
-| A1 — AOI/setup/integrasi | Mufid | Persiapan selesai; integrasi akhir dan metadata lengkap belum | Mufid; AOI, GPKG, CSV, test_gee.py |
-| A2 — Preprocessing/indeks | Tanti Eka Lestari | Ketersediaan S2 awal selesai; QA pilot berikutnya | Mufid; test_gee.py dan output terminal |
-| A3 — Sampling/validasi | Nicolaus Narindra Lianto | Referensi GMW selesai; label dan evaluasi belum | Mufid; 7 GPKG, reference_validation.csv |
+| A1 — AOI/setup/integrasi | Mufid | Persiapan selesai; integrasi akhir dan metadata lengkap belum | AOI, GPKG, CSV, test_gee.py |
+| A2 — Preprocessing/indeks | Tanti Eka Lestari | Ketersediaan S2 awal selesai; QA pilot berikutnya | test_gee.py dan output terminal |
+| A3 — Sampling/validasi | Nicolaus Narindra Lianto | Referensi GMW selesai; label dan evaluasi belum | 7 GPKG, reference_validation.csv |
 | A4 — RF | Zaka Ahmad Ghofari | Starter tersedia; eksperimen belum teruji | Belum ada hasil aktual |
 | A5 — Change/statistik/peta | Dimas Hafid Fathoni | Starter tersedia; hasil RF belum tersedia | Belum ada hasil perubahan RF |
 | A6 — WebGIS | Rasyid Tri Sasongko | Starter tersedia; integrasi hasil belum | Belum ada hasil WebGIS tervalidasi |

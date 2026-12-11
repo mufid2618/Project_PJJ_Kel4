@@ -2,16 +2,16 @@
 
 Dokumen tambahan untuk `docs/PROGRESS.md` (log A1 dan persiapan referensi tetap dipertahankan). PIC adalah pembagian awal tugas, bukan bukti kontribusi aktual. Pengerjaan teknis yang dilaporkan di sini dilakukan oleh Mufid Dhamarjati Kusuma.
 
-## Status aktual
+## Status
 
-| Bagian | PIC awal | Status | Pelaksana teknis aktual |
-|---|---|---|---|
-| A1 — AOI/setup/integrasi | Mufid Dhamarjati Kusuma | Persiapan selesai; integrasi akhir dan metadata sumber perlu dilengkapi | Mufid |
-| A2 — Preprocessing/indeks | Tanti Eka Lestari | V2 tujuh tahun lolos QA numerik; inspeksi visual menyeluruh belum dikonfirmasi | Mufid |
-| A3 — Sampling/validasi | Nicolaus Narindra Lianto | Finalisasi 3376 sampel dan validasi struktural selesai | Mufid |
+| Bagian | PIC awal | Status |
+|---|---|---|
+| A1 — AOI/setup/integrasi | Mufid Dhamarjati Kusuma | Persiapan selesai; integrasi akhir dan metadata sumber perlu dilengkapi |
+| A2 — Preprocessing/indeks | Tanti Eka Lestari | V2 tujuh tahun lolos QA numerik; inspeksi visual menyeluruh belum dikonfirmasi |
+| A3 — Sampling/validasi | Nicolaus Narindra Lianto | Finalisasi 3376 sampel dan validasi struktural selesai |
 | A4 — Random Forest | Zaka Ahmad Ghofari | Siap eksperimen S0/S1; belum ada metrik model | Belum ada hasil aktual |
 | A5 — Change/statistik/peta | Dimas Hafid Fathoni | Unit test awal lulus; belum ada hasil klasifikasi untuk dianalisis | Mufid (pengujian) |
-| A6 — WebGIS | Rasyid Tri Sasongko | Starter dijalankan; integrasi hasil belum dilakukan | Mufid (setup awal) |
+| A6 — WebGIS | Rasyid Tri Sasongko | Starter dijalankan; integrasi hasil belum dilakukan |
 
 ## A2 — Preprocessing final gresik-v2
 
