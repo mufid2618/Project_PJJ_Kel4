@@ -1,0 +1,21 @@
+{
+  "n_requested": 100,
+  "n_valid": 100,
+  "confusion_matrix": [
+    [
+      49,
+      1
+    ],
+    [
+      1,
+      49
+    ]
+  ],
+  "overall_accuracy": 0.98,
+  "kappa": 0.96,
+  "macro_f1": 0.98,
+  "mangrove_precision": 0.98,
+  "mangrove_recall": 0.98,
+  "mangrove_f1": 0.98,
+  "year": 2021
+}

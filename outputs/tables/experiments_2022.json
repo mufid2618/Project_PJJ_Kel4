@@ -1,0 +1,50 @@
+{
+  "S0": {
+    "n_requested": 83,
+    "n_valid": 83,
+    "confusion_matrix": [
+      [
+        42,
+        1
+      ],
+      [
+        4,
+        36
+      ]
+    ],
+    "overall_accuracy": 0.9397590361445783,
+    "kappa": 0.8790440104925679,
+    "macro_f1": 0.9394425798920181,
+    "mangrove_precision": 0.972972972972973,
+    "mangrove_recall": 0.9,
+    "mangrove_f1": 0.935064935064935
+  },
+  "S1": {
+    "n_requested": 83,
+    "n_valid": 83,
+    "confusion_matrix": [
+      [
+        42,
+        1
+      ],
+      [
+        3,
+        37
+      ]
+    ],
+    "overall_accuracy": 0.9518072289156626,
+    "kappa": 0.9033197437390798,
+    "macro_f1": 0.9516317016317017,
+    "mangrove_precision": 0.9736842105263158,
+    "mangrove_recall": 0.925,
+    "mangrove_f1": 0.9487179487179489
+  },
+  "signature": {
+    "config\\project.json": "8d2907a6edbf1ffc7280369baa78d28326257e4a61de1a7b60c2ef5c82e88ce3",
+    "data\\processed\\aoi\\aoi.geojson": "0a5c83a586c119b3baf1b1c30c719fec5d5733058cda2b24f2ad81a9fdccce74",
+    "data\\processed\\samples\\train.geojson": "daf1d6c6dd334a0a059ebeabb69426a8524ed41239b2d0670581ca175c4f5e21",
+    "data\\processed\\samples\\val.geojson": "a9fd8d94a51c55343f6d2c826d31feb8710358438f539a2bb9373fee9e4b5214",
+    "src\\preprocess.py": "675ff08710916327147190c18a52c1e7f6cd8b6d5fc0194f92083e239e78e2e6",
+    "src\\model.py": "c0d0874c5083b49e1352480a23c88bacf9300b98440e52892b98acd464f62519"
+  }
+}
