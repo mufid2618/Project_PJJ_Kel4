@@ -1,0 +1,12 @@
+{
+  "start_year": 2019,
+  "end_year": 2025,
+  "comparable_ha": 63546.24,
+  "gain_ha": 2069.56,
+  "loss_ha": 1200.64,
+  "stable_mangrove_ha": 2756.44,
+  "stable_non_ha": 57519.6,
+  "net_ha": 868.92,
+  "stable_ndvi_delta": 0.09719651216764241,
+  "stable_evi_delta": 0.04518394330564165
+}

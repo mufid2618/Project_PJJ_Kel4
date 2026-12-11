@@ -1,0 +1,86 @@
+{
+  "run_id": "gresik-v2-s2",
+  "status": "exploratory_results",
+  "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "inputs": {
+    "2019": {
+      "pilot_sha256": "c3a921306c791056e29239cd4da47bab95dc4becd4093ffdc8c5025bc5b0f994",
+      "annual_sha256": "c2172d4d61cf3cbe6263096a9e04ca93aebf7b4e7c1e3f9b6730c11c61c23464",
+      "overlap_sha256": "77594c50692c6bf6c9642bac9901ddf9ad47301dc30dfe4b5c0def9ab6697fa2",
+      "validation_sha256": "6ad97e7d8eec7f282bdcad1418e511a2523ec9a26bfb876c0f21274a3ffefe44"
+    },
+    "2020": {
+      "pilot_sha256": "faeb182e9a47a96ce7ba05c0094ca22a66f40f3bb9a98acaac1eee8e1a660739",
+      "annual_sha256": "86055e12b58baf7f0c8537224ac9faad482e20f46900c9ee068f2338e8248a80",
+      "overlap_sha256": "dfbc637e9b08c68162a4de654b9c90cb9ad541ba2b242964bacdceb670257655",
+      "validation_sha256": "bd6a0bfe64dacb9f66bd0482e4cb534f8f037bfbf8d46c2bfb061e36f8ddbce5"
+    },
+    "2021": {
+      "pilot_sha256": "a02194b60e18cbab1b599d84d6a099ce4970c1a0c79e1a47c0ce5b6d8ed3e3f8",
+      "annual_sha256": "ae215aaddaecd4934dfbe482fc2a2c3b585c41bfa4f919b73ef781c501db2ef4",
+      "overlap_sha256": "5e954e17ede58515ff49d2d2263ac221f6a1bdc2fff90a216bee0ce0863138cf",
+      "validation_sha256": "c5fb476ad4cde3376486ce945b4390f1369aaee8f3b2a1614624c5da7e3dc42f"
+    },
+    "2022": {
+      "pilot_sha256": "432d384c0a151eafee175a4aa62c75bf3b9ae6fb74fa798f4b8b7271ef7ce1e0",
+      "annual_sha256": "e2cec04601e8ce5f3f42d5a60ffe6e368dddd2054428f0c1e287f47c4985d9e0",
+      "overlap_sha256": "5e786dfc48fcdc298cacbd71144cc0d6b6d988b51b3b608d7b7a399392d60baf",
+      "validation_sha256": "5dac0f31e5f2f9148320ebc80bc31e46425e2f9a1c66d7f97f5a32cde0e5de86"
+    },
+    "2023": {
+      "pilot_sha256": "337c70467d32559cc71efe461b02fea9be7c4eceedd85c401c72f233f56b685d",
+      "annual_sha256": "ca417e086d43376d24ba3d6093db7fe031b4b1f926b54806ff4cee9b441c1c94",
+      "overlap_sha256": "01d0cfc38dfaec18c2d937cc5c4cffb300e0038e17f19123f24fb18b5c0b9d97",
+      "validation_sha256": "cba838293e4b132fa142c671a4c0c3ea46ab51f6d2321a57050b88bf92cb8b96"
+    },
+    "2024": {
+      "pilot_sha256": "ce4f42e2c4bd730f4df7d23c1e527b8a5de213506a68f269edc9c29e68c04205",
+      "annual_sha256": "03f9bc8a1e1e23353d45d9b1ad812e136364be33b61f9531ec2ad50a283759d4",
+      "overlap_sha256": "082b675dec28b0e934e3274b33776c2c0ee7135cc939f3b529ac99343a58238b",
+      "validation_sha256": "fa57a2257af4558cdbef092aad6f865bf87f7342eec20ac736a99dcddc79ddd3"
+    },
+    "2025": {
+      "pilot_sha256": "55ddebad5a008526c62f2be029ad046cd5143111dc32bd81dfd0bd958a0dd97f",
+      "annual_sha256": "1392a16e58333b91bad7c85e09d6eafb98efddab3bfad1e46375c1a274964c7a",
+      "overlap_sha256": "6988e36f569e38c1d2bc490ca33fc7e8c54772a599bd0a5e8bbd05e7eb943ab7",
+      "validation_sha256": "3219e8242bb58705b58fb897d2078660057d9a43b43f025293563df91a806002"
+    }
+  },
+  "outputs_sha256": {
+    "rasters/annual_2019.tif": "d7bba2999e7e13baf4c1bd75daaecfd3f0fea2fdeda9144c0be22521a5c5c664",
+    "rasters/annual_2020.tif": "6fc86229f8b9528c33975ae0eef4d1e2ad1945765218c577095ed75484d7072c",
+    "rasters/annual_2021.tif": "f07e9b5a03ea1ec66c124af8e4e91305efb4c5eaa01adb4e5cb1a4628055632b",
+    "rasters/annual_2022.tif": "47ad07ab86df28d57b781ac46f6125ba427a98e780dd3e03737dcd8fecea5762",
+    "rasters/annual_2023.tif": "9966b6586d1363844d75dceb5b459505d8bf916f10458c31955320609da4ddf8",
+    "rasters/annual_2024.tif": "80a7945552c54f07b5aa81fedcecec503457a45d88fe846c855b18588d884f80",
+    "rasters/annual_2025.tif": "d1fc037c820709d11c3cea767f136ae84db6c8fc109d074fd378089b54693a10",
+    "rasters/change_2019_2025.tif": "9f154d20b3a7e9bc750a3ec2544bbb0a31c723960acfc2225afca7c70bc0d1cd",
+    "rasters/reference_overlap/rf_gmw_2019.tif": "0e75091565ebce24124095baec1cb223b441ae7f0a004d668d61414b88fb9941",
+    "rasters/reference_overlap/rf_gmw_2020.tif": "f9452093b63df7e6f464709690b8cb1b31d069c20425a77fc53caa30d35cf27b",
+    "rasters/reference_overlap/rf_gmw_2021.tif": "becddb3b0734b996f865385910991ed18a34d602d12d160689bf5961c0649262",
+    "rasters/reference_overlap/rf_gmw_2022.tif": "911e9cd55f9bd6953933efc7fecdd20458042d5f9576b982477dacb9ddfcf90a",
+    "rasters/reference_overlap/rf_gmw_2023.tif": "b242d806412c683e33619706ae939a9f115a280aa5ba15073be60cd9812e7b4f",
+    "rasters/reference_overlap/rf_gmw_2024.tif": "2e6c1e879e1d30d760a8dfdf80c48bfb916c05c337c9e19ae0d59bf3048355e4",
+    "rasters/reference_overlap/rf_gmw_2025.tif": "124d67b02992cbbfd371d134026fe1d28508c0d91e9d87ee48fc65cc54e7454f",
+    "tables/annual.csv": "4a5bb1e12ee7d8fb7dc6d9e816cf757acab52aa8040e0de93dc4003c120481b0",
+    "tables/annual_common_valid.csv": "1d1cab8214f40b9f30d881777870dcb53264622fd4be11ec4f35ee79bfd1ad0d",
+    "tables/change.json": "a0d95f3e581420c6155a8f455c7f85986cf66b1be04e1fc27357926df84b316e",
+    "tables/change_pairs.csv": "7e2ab651315e933ba1130ec2039eee185371ef08e17c441ea503de8ca31c310b",
+    "tables/model_comparison.csv": "f50a467be8ef00c0a95b35174e5f416f2818ee3d143f6fca5ce02a38e313ddc7",
+    "tables/regional_annual.csv": "da243feeb44d9cc797812c254754f87d086dab634bd00ec6f715183fc3b29097",
+    "tables/regional_change_pairs.csv": "900b72b70e2fc0353979c277df43fab0e75c25f8c7dc55ea475ee868dea136cf",
+    "tables/regional_common_valid.csv": "0bf60652b8bb24bafef4a3efc1154bd829c4c8afdd69ca859a7d9dfececbec55",
+    "tables/regional_overlap.csv": "84acd595cf7cd18012d778586804cdcd2dacd75d37f575d089f6b8df27b6fefd",
+    "tables/rf_gmw_overlap.csv": "d3068d9f97ae28df8dd83b3563d97de07da9741abea28f0153ae7badd8863987",
+    "tables/validation_comparison.csv": "ed31f1cbc2b0fa8e540ef0b3747c44ff22ae06b21a0554e72a693a70f289bc8b"
+  },
+  "note": "No independent S2 test. GMW-derived reference agreement only. S1 preserved."
+}
