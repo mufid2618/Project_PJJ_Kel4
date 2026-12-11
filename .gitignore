@@ -59,3 +59,31 @@ outputs/rasters/**/*.tiff
 .env
 .env.*
 !.env.example
+
+# ==========================================
+# Eksperimen Random Forest S2
+# ==========================================
+outputs/experiments/**/*.tif
+outputs/experiments/**/*.tiff
+
+# Generated WebGIS data
+web/public/data/
+
+# Arsip hasil eksperimen lama
+outputs/tables/gresik-v1/
+
+# Metadata tugas ekspor Google Earth Engine
+outputs/**/task_*.json
+
+# File sementara pengembangan
+/update_dokumentasi_pjj.py
+outputs/maps/reference_outside_candidate.geojson
+
+# Raster auxiliary files
+*.tif.aux.xml
+*.tiff.aux.xml
+*.ovr
+
+# Local IDE configuration
+.vscode/
+.idea/
